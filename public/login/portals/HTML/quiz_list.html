@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>NoteNest – Available Quizzes</title>
+  <link rel="stylesheet" href="../../../main/styles.css">
+  <style>
+    body { padding: 1.5rem; }
+    h1 { color: #4f46e5; }
+    .top-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; }
+    ul { list-style:none; padding:0; }
+    li {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:.5rem 0;
+      border-bottom:1px solid #e5e7eb;
+    }
+    .quiz-title { font-size:1.1rem; font-weight:600; }
+    .btn-group button { margin-left:.4rem; }
+    .search-row { display:flex; justify-content:space-between; align-items:center; margin:.5rem 0 1rem; gap:.75rem; }
+    #quizSearch {
+      flex:1;
+      padding:.35rem .6rem;
+      border-radius:8px;
+      border:1px solid #d1d5db;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div>
+      <h1>📘 Available Quizzes</h1>
+      <p class="muted">Select a quiz to take.</p>
+    </div>
+    <div>
+      <button id="homeBtn" class="btn">Home</button>
+      <button id="logoutBtn" class="btn">Logout</button>
+    </div>
+  </div>
+
+  <div class="card" style="padding:1rem;">
+    <div class="search-row">
+      <h2 style="margin:0;">Quizzes</h2>
+      <input id="quizSearch" type="text" placeholder="Search quizzes by name…">
+    </div>
+    <ul id="quizList"></ul>
+    <p id="status" class="muted"></p>
+  </div>
+
+  <script type="module" src="../../../quiz/quiz_list.js"></script>
+</body>
+</html>
