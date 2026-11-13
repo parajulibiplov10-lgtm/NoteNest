@@ -1,54 +1,251 @@
-# NoteNest
-NoteNest is a simple, web-based study tool that helps students organize notes and turn them into digital flashcards. It’s designed to make studying easier, more interactive, and accessible anywhere, keeping all learning materials in one neat and organized place.
+# NoteNest — Student Learning & Quiz Management Platform
 
-11/11/2025 ADDED:
-Login feature using Firebase, (use "devuser@twu.edu  &  dev0nly" for a temp student login ||  "dransom2@twu.edu  &  123456" for admin login), X
-extracted login functions from test.html and injected into login.html X
-redirects from login to temporary admin or student pages respectively X
+**A web-based learning platform for students and teachers, built with JavaScript, HTML, CSS, and Firebase.**
 
-TODO: Add logout feature,
- add sign up feature (ask if student or teacher login), X
- divide the rest of 'test.html' into seperate .html files for readability, X
- convert .txt to .JSON for server side storage, ?
- and more..
+NoteNest is designed to help students organize learning materials, practice through quizzes, and communicate with other registered users. The application provides separate student and teacher experiences using Firebase Authentication and Cloud Firestore.
 
+## Project Overview
 
-11/14/25
+NoteNest combines learning tools, user authentication, quiz management, and in-app messaging into a multi-page web application.
 
+The project focuses on full-stack web development concepts, including user authentication, database integration, role-based navigation, dynamic content, and asynchronous JavaScript operations.
 
+## Key Features
 
-TODO:
-need to ensure users are logged in to Firebase Auth before accessing quizzes, as well as securely save their scores. X
-add Firebase Firestore rules to ensure only authenticated users can read/write data to the database. X
+### User Authentication and Role-Based Navigation
 
+- Email and password login using Firebase Authentication.
+- Student and Teacher/Admin roles stored in Cloud Firestore.
+- Automatic redirection to the appropriate homepage after login.
+- Authentication state monitoring to identify signed-in users.
+- Logout functionality with session cleanup.
+- Role-aware navigation between application pages.
 
-11/19/25
+### Student Learning Tools
 
-TODO:
-    Ensure users cant overwrite already created test, by either providing a uniqueID or unique test names only.
-    Fix redirect when logging out of quiz_creator.html  X
-    Redirect to login.html if user is not logged in (only needed on student_homepage.html as of rn) X
-    Add sign-up redirect from login X
-    Ask if teacher/student on signup X
-    Scrub older files to assure they match the changed logic from todays code X
-    Change /login to /webHelper or something more understandable 
+- Study notes and learning material organization.
+- Digital flashcard functionality.
+- Interactive quiz pages.
+- Student quiz-taking interface.
+- Quiz-related JavaScript modules for handling questions and results.
 
-11/22/25
+### Teacher Tools
 
-(LAST DAY)
-TODO:
-    Users only use twu email (maybe) X
-    ((await verification to login)) (unlikely) [yeah not today]
-    User lookup (inbox) (maybe) X
-    Quiz lookup (quiz_take) X 
-    UI Improvements (maybe) X
-    Test cant be overwritten (NEEDED) X
-    Student inbox X
-    Add option to delete recieved messages (everyone) X
-    Viewing Quizes(NEEDED) X
-    Overwritten data preventitave measures overall X
-    Bug testing 
+- Separate Teacher/Admin homepage.
+- Quiz creation interface.
+- Quiz listing and management pages.
+- Student score viewing interface.
+- Teacher-oriented learning management workflows.
 
-    Teachers view/delete quizzes X
-    Teachers view student scores X
-    Search bar X
+### In-App Messaging
+
+NoteNest includes an internal messaging system powered by Cloud Firestore.
+
+Users can:
+
+- Send messages to other registered users using their email addresses.
+- Enter a subject and message body.
+- View received messages in their inbox.
+- See the sender's email and message timestamp.
+- Delete messages from their inbox.
+- Receive feedback when a recipient cannot be found or a message fails to send.
+
+Messages are stored in Firestore and associated with recipient user IDs.
+
+### Firebase Integration
+
+The application uses Firebase services for backend functionality.
+
+| Firebase Service | Purpose |
+|---|---|
+| Firebase Authentication | Email/password login and user sessions |
+| Cloud Firestore | User roles, messages, and application data |
+| Firebase Storage | Initialized for application storage integration |
+| Firebase Analytics | Initialized for analytics integration |
+
+## Technology Stack
+
+| Technology | Usage |
+|---|---|
+| HTML5 | Application pages and forms |
+| CSS3 | Layout, navigation, and responsive styling |
+| JavaScript ES6+ | Application logic and DOM manipulation |
+| Firebase Authentication | User authentication |
+| Cloud Firestore | Database queries and document operations |
+| Firebase JavaScript SDK | Integration with Firebase services |
+| Git & GitHub | Source control and project hosting |
+
+The application uses Firebase JavaScript SDK version `12.5.0` in the supplied modules.
+
+## Project Structure
+
+The project is organized into separate HTML, JavaScript, and CSS files.
+
+Representative files and modules include:
+
+```text
+NoteNest/
+├── main/
+│   └── firebase.js
+├── login/
+│   ├── auth.js
+│   └── portals/
+│       ├── HTML/
+│       │   ├── login.html
+│       │   ├── student_homepage.html
+│       │   └── teacher_homepage.html
+│       └── portal.js
+├── inbox/
+│   └── inbox.js
+├── quiz/
+│   ├── quiz_handler.js
+│   ├── quiz_home_page.js
+│   ├── quiz_list.js
+│   ├── quiz_take.js
+│   └── teacher_scores.js
+├── styles.css
+└── README.md
+```
+
+*This is an illustrative structure based on the supplied files and screenshots. The actual repository may contain additional folders or different paths.*
+
+## Application Workflow
+
+### 1. User Login
+
+The user enters an email address and password.
+
+Firebase Authentication validates the credentials.
+
+The application then retrieves the user's role from the Firestore `users` collection.
+
+Depending on the role, the user is redirected to either the student or teacher homepage.
+
+### 2. Student Experience
+
+Students can access their learning interface and navigate to study-related features such as notes, flashcards, and quizzes.
+
+### 3. Teacher Experience
+
+Teachers access a separate interface for quiz-related activities, including quiz creation and student score viewing.
+
+### 4. Messaging
+
+A signed-in user enters a recipient's email address, subject, and message.
+
+The application searches the Firestore `users` collection for the recipient.
+
+If the recipient exists, a new document is created in the `messages` collection with the sender, recipient, message content, and server timestamp.
+
+The recipient can retrieve and delete received messages through the inbox interface.
+
+## Database Design
+
+The supplied source code uses the following Firestore collections.
+
+### Users Collection
+
+Stores registered user information used by the application.
+
+Relevant fields include:
+
+- User ID
+- Email
+- Role (`student`, `teacher`, or `admin`)
+
+### Messages Collection
+
+Stores internal messages.
+
+Relevant fields include:
+
+- `toUid`
+- `toEmail`
+- `fromUid`
+- `fromEmail`
+- `subject`
+- `body`
+- `createdAt`
+
+Additional collections may be used by the quiz and learning modules.
+
+## Installation and Setup
+
+### Prerequisites
+
+- Modern web browser
+- Code editor such as Visual Studio Code
+- Firebase project
+- Firebase Authentication enabled
+- Cloud Firestore database
+- Local development server
+
+### Setup Instructions
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/parajulibiplov10-lgtm/NoteNest.git
+   ```
+
+2. Open the project folder in your code editor.
+
+3. Create or configure a Firebase project.
+
+4. Enable Email/Password authentication in Firebase Authentication.
+
+5. Configure Cloud Firestore and appropriate security rules.
+
+6. Update the Firebase configuration in `firebase.js` for your project.
+
+7. Run the application using a local development server.
+
+8. Open the application's login page in your browser.
+
+**Note:** Firebase configuration values are not substitutes for security rules. Firestore access must be protected through appropriate authentication and authorization rules.
+
+## Security Considerations
+
+- Firebase Authentication handles user sign-in.
+- User roles are retrieved from Cloud Firestore.
+- The application uses authentication state checks before accessing protected workflows.
+- Firestore security rules must enforce user permissions independently of client-side navigation.
+- Sensitive credentials, service account keys, and private tokens should never be committed to GitHub.
+
+## Skills Demonstrated
+
+- JavaScript ES6+ programming
+- DOM manipulation
+- Firebase Authentication
+- Cloud Firestore CRUD operations
+- Asynchronous programming and Promises
+- Role-based application navigation
+- HTML and CSS development
+- Client-side form validation
+- Modular JavaScript architecture
+- Debugging and error handling
+- Git and GitHub version control
+
+## Future Improvements
+
+Potential enhancements include:
+
+- Improved responsive design for mobile devices
+- Expanded quiz analytics and performance reports
+- Real-time inbox updates
+- Improved search and filtering for study materials
+- Stronger automated testing
+- Accessibility improvements
+- Additional teacher and student collaboration tools
+
+## Author
+
+**Biplov Parajuli**
+
+Computer Science | Software Engineering | Web Development
+
+GitHub: [parajulibiplov10-lgtm](https://github.com/parajulibiplov10-lgtm)
+
+## Repository
+
+[NoteNest on GitHub](https://github.com/parajulibiplov10-lgtm/NoteNest)
